@@ -1,24 +1,24 @@
 {
   "coin": "HYPE",
-  "generated_utc": "2026-11-28T18:48:31Z",
+  "generated_utc": "2026-11-28T19:52:48Z",
   "current": {
-    "funding_hourly": 4.866e-07,
-    "funding_annualized": 0.004262616,
-    "mark_px": 62.485,
-    "oracle_px": 62.516,
-    "open_interest": 18411582.94000001
+    "funding_hourly": 1.25e-05,
+    "funding_annualized": 0.10950000000000001,
+    "mark_px": 62.516,
+    "oracle_px": 62.5335,
+    "open_interest": 18443699.55999999
   },
   "last_settled": {
-    "time_utc": "2026-11-28T18:00:00Z",
-    "funding_rate": -8.1802e-06
+    "time_utc": "2026-11-28T19:00:00Z",
+    "funding_rate": 2.0594e-06
   },
   "windows": {
     "24h": {
       "hours_expected": 24,
       "hours_available": 24,
-      "sum": 0.00011317150000000001,
-      "mean_hourly": 4.7154791666666675e-06,
-      "annualized_from_mean": 0.04130759750000001,
+      "sum": 0.00010273090000000001,
+      "mean_hourly": 4.280454166666667e-06,
+      "annualized_from_mean": 0.03749677850000001,
       "hours_negative": 6,
       "min": -2.59119e-05,
       "max": 1.25e-05
@@ -26,9 +26,9 @@
     "3d": {
       "hours_expected": 72,
       "hours_available": 72,
-      "sum": 0.0007902782,
-      "mean_hourly": 1.0976086111111112e-05,
-      "annualized_from_mean": 0.09615051433333334,
+      "sum": 0.0007798376,
+      "mean_hourly": 1.0831077777777778e-05,
+      "annualized_from_mean": 0.09488024133333332,
       "hours_negative": 7,
       "min": -2.59119e-05,
       "max": 5.16551e-05
@@ -36,9 +36,9 @@
     "7d": {
       "hours_expected": 168,
       "hours_available": 168,
-      "sum": 0.0016103726,
-      "mean_hourly": 9.585551190476191e-06,
-      "annualized_from_mean": 0.08396942842857143,
+      "sum": 0.001599932,
+      "mean_hourly": 9.523404761904762e-06,
+      "annualized_from_mean": 0.08342502571428571,
       "hours_negative": 19,
       "min": -3.56513e-05,
       "max": 5.16551e-05
@@ -46,9 +46,9 @@
     "30d": {
       "hours_expected": 720,
       "hours_available": 720,
-      "sum": 0.0099089911,
-      "mean_hourly": 1.3762487638888888e-05,
-      "annualized_from_mean": 0.12055939171666667,
+      "sum": 0.0098985505,
+      "mean_hourly": 1.3747986805555556e-05,
+      "annualized_from_mean": 0.12043236441666669,
       "hours_negative": 61,
       "min": -4.62956e-05,
       "max": 0.0002174473
