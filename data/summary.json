@@ -1,25 +1,25 @@
 {
   "coin": "HYPE",
-  "generated_utc": "2026-12-04T01:15:25Z",
+  "generated_utc": "2026-12-04T03:40:31Z",
   "current": {
     "funding_hourly": 1.25e-05,
     "funding_annualized": 0.10950000000000001,
-    "mark_px": 65.7425,
-    "oracle_px": 65.7362,
-    "open_interest": 17938491.319999997
+    "mark_px": 63.98,
+    "oracle_px": 63.987,
+    "open_interest": 17942381.24
   },
   "last_settled": {
-    "time_utc": "2026-12-04T01:00:00Z",
+    "time_utc": "2026-12-04T03:00:00Z",
     "funding_rate": 1.25e-05
   },
   "windows": {
     "24h": {
       "hours_expected": 24,
       "hours_available": 24,
-      "sum": 0.000130621,
-      "mean_hourly": 5.442541666666667e-06,
-      "annualized_from_mean": 0.047676665,
-      "hours_negative": 5,
+      "sum": 0.0001646274,
+      "mean_hourly": 6.859475e-06,
+      "annualized_from_mean": 0.060089001,
+      "hours_negative": 4,
       "min": -9.6896e-05,
       "max": 6.13035e-05
     },
@@ -36,9 +36,9 @@
     "7d": {
       "hours_expected": 168,
       "hours_available": 168,
-      "sum": 0.001577361,
-      "mean_hourly": 9.389053571428571e-06,
-      "annualized_from_mean": 0.08224810928571429,
+      "sum": 0.0015742991000000002,
+      "mean_hourly": 9.370827976190477e-06,
+      "annualized_from_mean": 0.08208845307142856,
       "hours_negative": 21,
       "min": -9.6896e-05,
       "max": 6.13035e-05
