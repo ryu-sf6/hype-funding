@@ -1,66 +1,66 @@
 {
-  "generated_utc": "2026-12-05T11:44:33Z",
+  "generated_utc": "2026-12-05T20:19:01Z",
   "af_address": "0xfefefefefefefefefefefefefefefefefefefefe",
   "latest_complete_day": {
-    "date_jst": "2026-12-04",
-    "complete": true,
-    "n_fills": 2721,
-    "buy_hype": 92998.83,
-    "buy_usdc": 5987186.90344,
-    "avg_px": 64.3791637318448,
-    "aqa_yield_usdc": 0,
-    "usdc_other_in": 0,
-    "usdc_bal_change": -501236.74290902,
-    "bal_basis": "snapshot",
-    "fee_income_usdc": 5485950.16053098,
-    "hs_fees_usd": 5519689.648944616,
-    "hs_basis": "hourly",
-    "fee_to_hs_ratio": 0.9938874301709902
-  },
-  "today_partial": {
     "date_jst": "2026-12-05",
-    "complete": false,
-    "n_fills": 2637,
-    "buy_hype": 96881.5,
-    "buy_usdc": 5835273.48161,
-    "avg_px": 60.23103979201396,
+    "complete": true,
+    "n_fills": 3179,
+    "buy_hype": 113588.77,
+    "buy_usdc": 6780191.92569,
+    "avg_px": 59.69068883913436,
     "aqa_yield_usdc": 0,
     "usdc_other_in": 0,
     "usdc_bal_change": 0.0,
     "bal_basis": "no_snapshot",
-    "fee_income_usdc": 5835273.48161,
+    "fee_income_usdc": 6780191.92569,
+    "hs_fees_usd": 6798686.9738481045,
+    "hs_basis": "daily_interp",
+    "fee_to_hs_ratio": 0.9972796146918886
+  },
+  "today_partial": {
+    "date_jst": "2026-12-06",
+    "complete": false,
+    "n_fills": 432,
+    "buy_hype": 14465.82,
+    "buy_usdc": 844624.16842,
+    "avg_px": 58.387576260453955,
+    "aqa_yield_usdc": 0,
+    "usdc_other_in": 0,
+    "usdc_bal_change": 0.0,
+    "bal_basis": "no_snapshot",
+    "fee_income_usdc": 844624.16842,
     "hs_fees_usd": null,
     "hs_basis": "",
     "fee_to_hs_ratio": null
   },
   "last_7d": {
     "days": 7,
-    "from": "2026-11-28",
-    "to": "2026-12-04",
-    "buy_hype": 528649.3300000001,
-    "buy_usdc": 33607905.11165,
-    "fee_income_usdc": 18697046.959477607,
+    "from": "2026-11-29",
+    "to": "2026-12-05",
+    "buy_hype": 622971.56,
+    "buy_usdc": 39161802.991849996,
+    "fee_income_usdc": 24245061.15247224,
     "aqa_yield_usdc": 14914630.49863545,
-    "hs_fees_usd": 19910069.54054427,
-    "avg_px": 63.573153704082046,
-    "fee_income_annualized": 974917448.6013324
+    "hs_fees_usd": 25281082.805101633,
+    "avg_px": 62.862906601787714,
+    "fee_income_annualized": 1264206760.0931954
   },
   "last_30d": {
     "days": 30,
-    "from": "2026-11-05",
-    "to": "2026-12-04",
-    "buy_hype": 1245379.98,
-    "buy_usdc": 82356825.62502,
-    "fee_income_usdc": 67439353.7604846,
+    "from": "2026-11-06",
+    "to": "2026-12-05",
+    "buy_hype": 1326443.26,
+    "buy_usdc": 86400497.11482,
+    "fee_income_usdc": 71483025.25028461,
     "aqa_yield_usdc": 14914630.49863545,
-    "hs_fees_usd": 72112995.70806289,
-    "avg_px": 66.1298775856506,
-    "fee_income_annualized": 820512137.4192294
+    "hs_fees_usd": 75482828.33289051,
+    "avg_px": 65.1369717200116,
+    "fee_income_annualized": 869710140.5451294
   },
   "run_rate_annualized_usdc": {
-    "fees_from_7d": 974917448.6013324,
+    "fees_from_7d": 1264206760.0931954,
     "yield_from_last_payment": 181461337.733398,
-    "total": 1156378786.3347304
+    "total": 1445668097.8265934
   },
   "last_yield": {
     "time_utc": "2026-12-03T00:00:00Z",
@@ -84,9 +84,9 @@
     }
   ],
   "af_balance_now": {
-    "time_utc": "2026-12-05T11:44:33Z",
-    "hype": 50000752.27473923,
-    "usdc": 34613.177611
+    "time_utc": "2026-12-05T20:19:01Z",
+    "hype": 50031925.36473923,
+    "usdc": 52852.38769843
   },
   "warnings": [],
   "notes": {
@@ -97,12 +97,12 @@
     "bal_basis": "no_snapshot = AF USDC balance change assumed 0 (days before balance snapshots started)"
   },
   "collector": {
-    "fetched_fills": 800,
+    "fetched_fills": 1023,
     "unexpected_fills": [],
     "n_unexpected": 0,
     "new_inflow_rows": 0,
-    "af_usdc": 34613.177611,
-    "af_hype": 50000752.27473923,
+    "af_usdc": 52852.38769843,
+    "af_hype": 50031925.36473923,
     "hypurrscan_error": null
   }
 }
