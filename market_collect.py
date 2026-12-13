@@ -422,8 +422,12 @@ def main():
         hi, lo = max(a, key=a.get), min(a, key=a.get)
         gap = a[hi] - a[lo]
         if gap >= TH["venue_spread_apr"]:
+            detail = {k: {"rate": v["rate"], "interval_h": v["interval_h"],
+                          "interval_assumed": v["interval_assumed"]}
+                      for k, v in (pred.get(c) or {}).items() if k != "hl"}
             spreads.append({"coin": c, "spread_apr": rnd(gap), "receive_short_on": hi,
                             "pay_long_on": lo, "aprs": {k: rnd(v) for k, v in a.items()},
+                            "predicted_detail": detail,
                             "oi_usd": round(big[c]["oi_usd"])})
     spreads.sort(key=lambda r: -r["spread_apr"])
     spreads = spreads[:15]
