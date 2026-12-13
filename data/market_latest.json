@@ -1,0 +1,634 @@
+{
+ "generated_utc": "2026-12-13T12:25:29Z",
+ "thresholds": {
+  "carry_apr_now": 0.2,
+  "carry_apr_7d": 0.15,
+  "min_oi_usd": 20000000,
+  "neg_apr": -0.2,
+  "core_neg_apr_7d": -0.1,
+  "venue_spread_apr": 0.2,
+  "spot_perp_basis": 0.01,
+  "jp_premium": 0.01,
+  "stable_dev": 0.005,
+  "stable_min_circ_usd": 200000000,
+  "deribit_basis_apr": 0.1,
+  "wrapped_dev": 0.01
+ },
+ "flags": [
+  "venue spread: XMR, VVV",
+  "stablecoin deviation: apxUSD"
+ ],
+ "fx_usdjpy": {
+  "rate": 161.37,
+  "source": "yahoo",
+  "time_utc": "2026-12-11T21:59:47Z"
+ },
+ "core": {
+  "BTC": {
+   "coin": "BTC",
+   "hl_apr_now": -0.1097,
+   "oi_usd": 2089171374,
+   "vol_usd_24h": 1803499858,
+   "mark": 47637.1,
+   "hl_apr_7d": 0.0693,
+   "hours_7d": 168,
+   "hours_negative_7d": 26,
+   "binance_apr_pred": 0.0262,
+   "bybit_apr_pred": 0.0785,
+   "hl_spot": {
+    "token": "UBTC",
+    "px": 47611.5,
+    "vol_usd_24h": 18894859,
+    "perp_vs_spot": 0.00054
+   }
+  },
+  "ETH": {
+   "coin": "ETH",
+   "hl_apr_now": 0.0751,
+   "oi_usd": 1117046841,
+   "vol_usd_24h": 375460676,
+   "mark": 1468.7,
+   "hl_apr_7d": 0.0435,
+   "hours_7d": 168,
+   "hours_negative_7d": 41,
+   "binance_apr_pred": 0.0496,
+   "bybit_apr_pred": 0.0165,
+   "hl_spot": {
+    "token": "UETH",
+    "px": 1467.75,
+    "vol_usd_24h": 7241289,
+    "perp_vs_spot": 0.00065
+   }
+  },
+  "SOL": {
+   "coin": "SOL",
+   "hl_apr_now": -0.0224,
+   "oi_usd": 259706054,
+   "vol_usd_24h": 98237026,
+   "mark": 57.225,
+   "hl_apr_7d": 0.0241,
+   "hours_7d": 168,
+   "hours_negative_7d": 58,
+   "binance_apr_pred": -0.0575,
+   "bybit_apr_pred": -0.0282,
+   "hl_spot": {
+    "token": "USOL",
+    "px": 57.2645,
+    "vol_usd_24h": 1588822,
+    "perp_vs_spot": -0.00069
+   }
+  },
+  "HYPE": {
+   "coin": "HYPE",
+   "hl_apr_now": 0.1095,
+   "oi_usd": 1122340503,
+   "vol_usd_24h": 152160444,
+   "mark": 60.77,
+   "hl_apr_7d": 0.0738,
+   "hours_7d": 168,
+   "hours_negative_7d": 22,
+   "hl_spot": {
+    "token": "HYPE",
+    "px": 60.7985,
+    "vol_usd_24h": 28467281,
+    "perp_vs_spot": -0.00047
+   }
+  }
+ },
+ "carry_candidates": [],
+ "negative_funding": [],
+ "venue_spreads": [
+  {
+   "coin": "XMR",
+   "spread_apr": 2.457,
+   "receive_short_on": "binance",
+   "pay_long_on": "bybit",
+   "aprs": {
+    "hl": -0.121,
+    "binance": -0.0313,
+    "bybit": -2.4883
+   },
+   "predicted_detail": {
+    "binance": {
+     "rate": -2.855e-05,
+     "interval_h": 8.0,
+     "interval_assumed": false
+    },
+    "bybit": {
+     "rate": -0.00227241,
+     "interval_h": 8.0,
+     "interval_assumed": false
+    }
+   },
+   "oi_usd": 40233550
+  },
+  {
+   "coin": "VVV",
+   "spread_apr": 0.272,
+   "receive_short_on": "binance",
+   "pay_long_on": "bybit",
+   "aprs": {
+    "hl": 0.1095,
+    "binance": 0.1095,
+    "bybit": -0.1625
+   },
+   "predicted_detail": {
+    "binance": {
+     "rate": 5e-05,
+     "interval_h": 4.0,
+     "interval_assumed": false
+    },
+    "bybit": {
+     "rate": -7.418e-05,
+     "interval_h": 4.0,
+     "interval_assumed": false
+    }
+   },
+   "oi_usd": 53620963
+  }
+ ],
+ "high_funding_other_venues": [],
+ "hl_spot_perp_basis": {
+  "flagged": [],
+  "largest": [
+   {
+    "coin": "PURR",
+    "spot_token": "PURR",
+    "perp_vs_spot": 0.00174,
+    "spot_vol_usd_24h": 314342,
+    "hl_apr_now": 0.1095
+   },
+   {
+    "coin": "ZEC",
+    "spot_token": "UZEC",
+    "perp_vs_spot": 0.00071,
+    "spot_vol_usd_24h": 2355218,
+    "hl_apr_now": 0.1095
+   },
+   {
+    "coin": "SOL",
+    "spot_token": "USOL",
+    "perp_vs_spot": -0.00069,
+    "spot_vol_usd_24h": 1588822,
+    "hl_apr_now": -0.0224
+   },
+   {
+    "coin": "ETH",
+    "spot_token": "UETH",
+    "perp_vs_spot": 0.00065,
+    "spot_vol_usd_24h": 7241289,
+    "hl_apr_now": 0.0751
+   },
+   {
+    "coin": "BTC",
+    "spot_token": "UBTC",
+    "perp_vs_spot": 0.00054,
+    "spot_vol_usd_24h": 18894859,
+    "hl_apr_now": -0.1097
+   },
+   {
+    "coin": "HYPE",
+    "spot_token": "HYPE",
+    "perp_vs_spot": -0.00047,
+    "spot_vol_usd_24h": 28467281,
+    "hl_apr_now": 0.1095
+   },
+   {
+    "coin": "PUMP",
+    "spot_token": "UPUMP",
+    "perp_vs_spot": -0.00021,
+    "spot_vol_usd_24h": 141666,
+    "hl_apr_now": 0.1095
+   }
+  ]
+ },
+ "japan_premium": {
+  "flagged": [],
+  "all": [
+   {
+    "exchange": "bitbank",
+    "asset": "XRP",
+    "bid_jpy": 126.187,
+    "ask_jpy": 126.188,
+    "usd_ref": 0.78125,
+    "fair_jpy": 126,
+    "premium_mid": 0.00093,
+    "sell_in_japan": 0.00093,
+    "buy_in_japan": 0.00093,
+    "ticker_time": "2026-12-13T12:25:29Z"
+   },
+   {
+    "exchange": "gmo",
+    "asset": "SOL",
+    "bid_jpy": 9247.0,
+    "ask_jpy": 9248.0,
+    "usd_ref": 57.255,
+    "fair_jpy": 9239,
+    "premium_mid": 0.00089,
+    "sell_in_japan": 0.00084,
+    "buy_in_japan": 0.00095,
+    "ticker_time": "2026-12-13T12:25:33.488Z"
+   },
+   {
+    "exchange": "bitflyer",
+    "asset": "BTC",
+    "bid_jpy": 7682106.0,
+    "ask_jpy": 7686315.0,
+    "usd_ref": 47659.4,
+    "fair_jpy": 7690797,
+    "premium_mid": -0.00086,
+    "sell_in_japan": -0.00113,
+    "buy_in_japan": -0.00058,
+    "ticker_time": "2026-12-13T12:25:30.527"
+   },
+   {
+    "exchange": "coincheck",
+    "asset": "BTC",
+    "bid_jpy": 7686523.0,
+    "ask_jpy": 7687099.0,
+    "usd_ref": 47659.4,
+    "fair_jpy": 7690797,
+    "premium_mid": -0.00052,
+    "sell_in_japan": -0.00056,
+    "buy_in_japan": -0.00048,
+    "ticker_time": "2026-12-13T12:25:30Z"
+   },
+   {
+    "exchange": "coincheck",
+    "asset": "XRP",
+    "bid_jpy": 125.944,
+    "ask_jpy": 126.067,
+    "usd_ref": 0.78125,
+    "fair_jpy": 126,
+    "premium_mid": -0.00051,
+    "sell_in_japan": -0.001,
+    "buy_in_japan": -3e-05,
+    "ticker_time": "2026-12-13T12:25:30Z"
+   },
+   {
+    "exchange": "bitflyer",
+    "asset": "ETH",
+    "bid_jpy": 236921.0,
+    "ask_jpy": 237050.0,
+    "usd_ref": 1469.3,
+    "fair_jpy": 237101,
+    "premium_mid": -0.00049,
+    "sell_in_japan": -0.00076,
+    "buy_in_japan": -0.00021,
+    "ticker_time": "2026-12-13T12:25:30.917"
+   },
+   {
+    "exchange": "gmo",
+    "asset": "ETH",
+    "bid_jpy": 236986.0,
+    "ask_jpy": 236987.0,
+    "usd_ref": 1469.3,
+    "fair_jpy": 237101,
+    "premium_mid": -0.00048,
+    "sell_in_japan": -0.00048,
+    "buy_in_japan": -0.00048,
+    "ticker_time": "2026-12-13T12:25:33.084Z"
+   },
+   {
+    "exchange": "bitflyer",
+    "asset": "XRP",
+    "bid_jpy": 125.96,
+    "ask_jpy": 126.09,
+    "usd_ref": 0.78125,
+    "fair_jpy": 126,
+    "premium_mid": -0.00036,
+    "sell_in_japan": -0.00088,
+    "buy_in_japan": 0.00016,
+    "ticker_time": "2026-12-13T12:25:30.093"
+   },
+   {
+    "exchange": "coincheck",
+    "asset": "ETH",
+    "bid_jpy": 237001.0,
+    "ask_jpy": 237039.0,
+    "usd_ref": 1469.3,
+    "fair_jpy": 237101,
+    "premium_mid": -0.00034,
+    "sell_in_japan": -0.00042,
+    "buy_in_japan": -0.00026,
+    "ticker_time": "2026-12-13T12:25:30Z"
+   },
+   {
+    "exchange": "gmo",
+    "asset": "BTC",
+    "bid_jpy": 7688281.0,
+    "ask_jpy": 7688282.0,
+    "usd_ref": 47659.4,
+    "fair_jpy": 7690797,
+    "premium_mid": -0.00033,
+    "sell_in_japan": -0.00033,
+    "buy_in_japan": -0.00033,
+    "ticker_time": "2026-12-13T12:25:32.215Z"
+   },
+   {
+    "exchange": "bitbank",
+    "asset": "SOL",
+    "bid_jpy": 9241.1,
+    "ask_jpy": 9241.6,
+    "usd_ref": 57.255,
+    "fair_jpy": 9239,
+    "premium_mid": 0.00023,
+    "sell_in_japan": 0.0002,
+    "buy_in_japan": 0.00026,
+    "ticker_time": "2026-12-13T12:25:29Z"
+   },
+   {
+    "exchange": "gmo",
+    "asset": "XRP",
+    "bid_jpy": 126.028,
+    "ask_jpy": 126.06,
+    "usd_ref": 0.78125,
+    "fair_jpy": 126,
+    "premium_mid": -0.00021,
+    "sell_in_japan": -0.00034,
+    "buy_in_japan": -8e-05,
+    "ticker_time": "2026-12-13T12:25:33.027Z"
+   },
+   {
+    "exchange": "bitbank",
+    "asset": "ETH",
+    "bid_jpy": 237094.0,
+    "ask_jpy": 237095.0,
+    "usd_ref": 1469.3,
+    "fair_jpy": 237101,
+    "premium_mid": -3e-05,
+    "sell_in_japan": -3e-05,
+    "buy_in_japan": -3e-05,
+    "ticker_time": "2026-12-13T12:25:28Z"
+   },
+   {
+    "exchange": "bitbank",
+    "asset": "BTC",
+    "bid_jpy": 7690807.0,
+    "ask_jpy": 7690808.0,
+    "usd_ref": 47659.4,
+    "fair_jpy": 7690797,
+    "premium_mid": 0.0,
+    "sell_in_japan": 0.0,
+    "buy_in_japan": 0.0,
+    "ticker_time": "2026-12-13T12:25:28Z"
+   }
+  ]
+ },
+ "stablecoins": {
+  "flagged": [
+   {
+    "symbol": "apxUSD",
+    "price": 0.91652,
+    "dev": -0.08348,
+    "circ_usd": 236987009
+   }
+  ],
+  "largest": [
+   {
+    "symbol": "USDT",
+    "price": 0.99942,
+    "circ_usd": 172316454757
+   },
+   {
+    "symbol": "USDC",
+    "price": 0.99986,
+    "circ_usd": 69690013588
+   },
+   {
+    "symbol": "USDe",
+    "price": 0.99993,
+    "circ_usd": 4718249764
+   },
+   {
+    "symbol": "USDS",
+    "price": 0.99943,
+    "circ_usd": 4132658958
+   },
+   {
+    "symbol": "DAI",
+    "price": 0.99977,
+    "circ_usd": 3587059699
+   },
+   {
+    "symbol": "RLUSD",
+    "price": 0.99993,
+    "circ_usd": 2945349764
+   },
+   {
+    "symbol": "USDG",
+    "price": 0.99993,
+    "circ_usd": 2537683026
+   },
+   {
+    "symbol": "PYUSD",
+    "price": 0.99963,
+    "circ_usd": 2492389537
+   },
+   {
+    "symbol": "USD1",
+    "price": 0.99868,
+    "circ_usd": 2074686030
+   },
+   {
+    "symbol": "U",
+    "price": 1.0,
+    "circ_usd": 1716653375
+   },
+   {
+    "symbol": "OUSD",
+    "price": 0.99967,
+    "circ_usd": 1494825740
+   },
+   {
+    "symbol": "USDD",
+    "price": 0.99728,
+    "circ_usd": 1464618155
+   }
+  ]
+ },
+ "deribit_futures": {
+  "flagged": [],
+  "all": [
+   {
+    "instrument": "BTC-17DEC26",
+    "days": 3.8,
+    "basis": -0.00046,
+    "basis_apr": -0.0439,
+    "oi": 0.0,
+    "vol_usd_24h": 10.0
+   },
+   {
+    "instrument": "BTC-18DEC26",
+    "days": 4.8,
+    "basis": -0.00045,
+    "basis_apr": -0.0343,
+    "oi": 38269730.0,
+    "vol_usd_24h": 1488590.0
+   },
+   {
+    "instrument": "BTC-25DEC26",
+    "days": 11.8,
+    "basis": -6e-05,
+    "basis_apr": -0.0018,
+    "oi": 305909810.0,
+    "vol_usd_24h": 3925970.0
+   },
+   {
+    "instrument": "BTC-1JAN27",
+    "days": 18.8,
+    "basis": 0.00011,
+    "basis_apr": 0.0021,
+    "oi": 2600990.0,
+    "vol_usd_24h": 123990.0
+   },
+   {
+    "instrument": "BTC-29JAN27",
+    "days": 46.8,
+    "basis": 0.00102,
+    "basis_apr": 0.0079,
+    "oi": 53324630.0,
+    "vol_usd_24h": 6450620.0
+   },
+   {
+    "instrument": "BTC-26FEB27",
+    "days": 74.8,
+    "basis": 0.00308,
+    "basis_apr": 0.015,
+    "oi": 14143330.0,
+    "vol_usd_24h": 1779360.0
+   },
+   {
+    "instrument": "BTC-26MAR27",
+    "days": 102.8,
+    "basis": 0.00682,
+    "basis_apr": 0.0242,
+    "oi": 248100740.0,
+    "vol_usd_24h": 2598980.0
+   },
+   {
+    "instrument": "BTC-25JUN27",
+    "days": 193.8,
+    "basis": 0.01617,
+    "basis_apr": 0.0305,
+    "oi": 122095790.0,
+    "vol_usd_24h": 899420.0
+   },
+   {
+    "instrument": "BTC-24SEP27",
+    "days": 284.8,
+    "basis": 0.02667,
+    "basis_apr": 0.0342,
+    "oi": 116392630.0,
+    "vol_usd_24h": 2349270.0
+   },
+   {
+    "instrument": "ETH-17DEC26",
+    "days": 3.8,
+    "basis": -0.00039,
+    "basis_apr": -0.0371,
+    "oi": 0.0,
+    "vol_usd_24h": 0.0
+   },
+   {
+    "instrument": "ETH-18DEC26",
+    "days": 4.8,
+    "basis": -0.00041,
+    "basis_apr": -0.031,
+    "oi": 2067423.0,
+    "vol_usd_24h": 741702.0
+   },
+   {
+    "instrument": "ETH-25DEC26",
+    "days": 11.8,
+    "basis": -0.00016,
+    "basis_apr": -0.0048,
+    "oi": 55143111.0,
+    "vol_usd_24h": 1364636.0
+   },
+   {
+    "instrument": "ETH-1JAN27",
+    "days": 18.8,
+    "basis": -2e-05,
+    "basis_apr": -0.0004,
+    "oi": 308958.0,
+    "vol_usd_24h": 32564.0
+   },
+   {
+    "instrument": "ETH-29JAN27",
+    "days": 46.8,
+    "basis": 0.0013,
+    "basis_apr": 0.0101,
+    "oi": 22767493.0,
+    "vol_usd_24h": 85899.0
+   },
+   {
+    "instrument": "ETH-26FEB27",
+    "days": 74.8,
+    "basis": 0.00374,
+    "basis_apr": 0.0182,
+    "oi": 5480920.0,
+    "vol_usd_24h": 29272.0
+   },
+   {
+    "instrument": "ETH-26MAR27",
+    "days": 102.8,
+    "basis": 0.00674,
+    "basis_apr": 0.0239,
+    "oi": 38524187.0,
+    "vol_usd_24h": 1479679.0
+   },
+   {
+    "instrument": "ETH-25JUN27",
+    "days": 193.8,
+    "basis": 0.01484,
+    "basis_apr": 0.0279,
+    "oi": 18854977.0,
+    "vol_usd_24h": 268384.0
+   },
+   {
+    "instrument": "ETH-24SEP27",
+    "days": 284.8,
+    "basis": 0.02426,
+    "basis_apr": 0.0311,
+    "oi": 15532272.0,
+    "vol_usd_24h": 92092.0
+   }
+  ]
+ },
+ "wrapped": {
+  "flagged": [],
+  "all": [
+   {
+    "token": "WBTC",
+    "vs": "BTC",
+    "dev": -0.00107
+   },
+   {
+    "token": "cbBTC",
+    "vs": "BTC",
+    "dev": 0.00043
+   },
+   {
+    "token": "stETH",
+    "vs": "ETH",
+    "dev": 2e-05
+   }
+  ]
+ },
+ "coverage": {
+  "hl_perps": 179,
+  "hl_perps_oi_over_min": 16,
+  "predicted_funding_coins": 235,
+  "hl_spot_tokens": 344,
+  "jp_exchanges": [
+   "bitbank",
+   "bitflyer",
+   "coincheck",
+   "gmo"
+  ],
+  "stablecoins_over_min": 26
+ },
+ "errors": [],
+ "note": "APR = funding rate annualized, as a fraction (0.20 = 20%/yr). hl_apr_now is the live hourly rate x 24 x 365; *_apr_pred is the venue's predicted next funding, annualized with its interval (interval_assumed coins use 8h). Positive funding: longs pay shorts. perp_vs_spot > 0: perp is above spot. japan_premium compares the domestic JPY quote with Hyperliquid's USD oracle price x USD/JPY; on weekends USD/JPY is the Friday close. Flags apply the default thresholds mechanically and ignore fees, spreads, transfer time and limits."
+}
