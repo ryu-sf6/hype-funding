@@ -10,9 +10,13 @@ Writes:
   data/market_history.csv        one compact row per run (kept ~400 days)
   data/market_fr_snapshots.csv   per-coin funding APR by venue for coins that
                                  matter (kept 14 days) to judge persistence
+  data/equity_perp_snapshots.csv HIP-3 stock / index perps: funding APR now and
+                                 7-day, open interest (kept 14 days)
 
 Screens (thresholds are defaults; raw numbers are kept so they can be re-cut):
   - carry candidates      Hyperliquid funding APR high now and over 7 days
+  - equity perps          Hyperliquid HIP-3 stock / index perps (builder-deployed
+                          dexs): funding APR now and 7-day, open interest
   - negative funding      funding APR strongly negative
   - venue spreads         same coin, funding APR gap between HL / Binance / Bybit
   - HL spot vs perp       basis on coins that have a Hyperliquid spot market
@@ -34,6 +38,7 @@ DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 LATEST_JSON = os.path.join(DATA_DIR, "market_latest.json")
 HISTORY_CSV = os.path.join(DATA_DIR, "market_history.csv")
 FR_SNAP_CSV = os.path.join(DATA_DIR, "market_fr_snapshots.csv")
+EQ_SNAP_CSV = os.path.join(DATA_DIR, "equity_perp_snapshots.csv")
 
 HOUR_MS = 3600 * 1000
 DAY_MS = 24 * HOUR_MS
@@ -41,7 +46,7 @@ YEAR_H = 24 * 365
 UA = {"User-Agent": "Mozilla/5.0 (market-collect; public market data only)"}
 
 TH = {
-    "carry_apr_now": 0.20,        # funding APR now
+    "carry_apr_now": 0.15,        # funding APR now (lowered from 0.20 on 2026-12-14)
     "carry_apr_7d": 0.15,         # funding APR, 7-day average
     "min_oi_usd": 20_000_000,     # Hyperliquid open interest
     "neg_apr": -0.20,             # strongly negative funding
@@ -53,10 +58,14 @@ TH = {
     "stable_min_circ_usd": 200_000_000,
     "deribit_basis_apr": 0.10,
     "wrapped_dev": 0.01,
+    "equity_carry_apr_7d": 0.15,  # HIP-3 stock / index perp, funding APR 7-day average
+    "equity_min_oi_usd": 5_000_000,       # HIP-3 open interest for a carry flag
+    "equity_hist_min_oi_usd": 1_000_000,  # HIP-3 markets that get a 7-day history
 }
 CORE = ["BTC", "ETH", "SOL", "HYPE"]
 VENUES = {"HlPerp": "hl", "BinPerp": "binance", "BybitPerp": "bybit"}
 ERRORS = []
+TOKEN_NAMES = {}   # Hyperliquid spot token index -> name (filled by hl_spot)
 
 
 def now_ms():
@@ -158,6 +167,7 @@ def hl_spot():
     """Spot price by base token name, USDC-quoted pairs only."""
     meta, ctxs = http(HL, {"type": "spotMetaAndAssetCtxs"})
     token_name = {t["index"]: t["name"] for t in meta["tokens"]}
+    TOKEN_NAMES.update(token_name)
     ctx_by_coin = {c.get("coin"): c for c in ctxs if isinstance(c, dict)}
     out = {}
     for u in meta["universe"]:
@@ -185,6 +195,202 @@ def hl_funding_7d(coin, t_ms):
         return None
     return {"apr_7d": sum(rates) / len(rates) * YEAR_H, "hours": len(rates),
             "hours_negative": sum(1 for r in rates if r < 0)}
+
+
+# ---------- Hyperliquid HIP-3 (builder-deployed perp dexs: stocks, indices, ...) ----------
+# Public info endpoint only. Coins on these dexs are named "<dex>:<TICKER>", e.g. "xyz:TSLA".
+
+HIP3_TIME_BUDGET_S = 140   # stop fetching 7-day histories after this long (step timeout is 4 min)
+HIP3_HIST_GAP_S = 1.6      # spacing between fundingHistory calls (API limit: 1200 weight/min)
+HIP3_HIST_MAX = 50         # most markets that get a 7-day history per run
+EQUITY_KINDS = ("stock", "index", "preipo")
+
+# Fallback when a market carries no usable category annotation.
+COMMODITY = {"GOLD", "SILVER", "XAU", "XAG", "CL", "WTI", "OIL", "BRENT", "BRENTOIL", "USOIL",
+             "UKOIL", "NATGAS", "NG", "GAS", "COPPER", "HG", "PLATINUM", "XPT", "PALLADIUM",
+             "XPD", "URANIUM", "ALUMINIUM", "ALUMINUM", "NICKEL", "ZINC", "WHEAT", "CORN",
+             "SOYBEAN", "SOYBEANS", "COFFEE", "COCOA", "SUGAR", "COTTON", "CATTLE", "LUMBER"}
+FX = {"EUR", "JPY", "GBP", "AUD", "CAD", "CHF", "CNH", "CNY", "MXN", "KRW", "INR", "BRL", "TRY",
+      "ZAR", "SGD", "HKD", "NZD", "SEK", "NOK", "DXY", "EURUSD", "USDJPY", "GBPUSD", "AUDUSD",
+      "USDCAD", "USDCHF", "USDCNH", "USDKRW", "USDMXN", "USDINR", "USDBRL", "USDTRY"}
+INDEX = {"XYZ100", "SP500", "SPX", "US500", "US30", "US100", "NAS100", "NDX", "NASDAQ", "NQ",
+         "ES", "DJI", "DOW", "RUT", "RUSSELL", "R2K", "VIX", "NIKKEI", "NI225", "JP225", "N225",
+         "KOSPI", "KS200", "HSI", "HK50", "DAX", "DE40", "FTSE", "UK100", "CAC", "STOXX",
+         "EU50", "SX5E", "MAG7"}
+
+
+def hip3_categories():
+    """coin -> list of category labels from the dexs' own annotations (best effort)."""
+    out = {}
+    data = safe("hip3:perpConciseAnnotations",
+                lambda: http(HL, {"type": "perpConciseAnnotations"}), []) or []
+    for item in data:
+        if isinstance(item, (list, tuple)) and len(item) == 2 and isinstance(item[1], dict):
+            cat = item[1].get("category")
+            if cat:
+                out.setdefault(item[0], []).append(str(cat))
+    data = safe("hip3:perpCategories", lambda: http(HL, {"type": "perpCategories"}), []) or []
+    for item in data:
+        if isinstance(item, (list, tuple)) and len(item) == 2 and item[1] and item[1] != "all":
+            cats = out.setdefault(item[0], [])
+            if str(item[1]) not in cats:
+                cats.append(str(item[1]))
+    return out
+
+
+def hip3_classify(ticker, cats, main_perps):
+    c = " ".join(cats).lower()
+    if any(k in c for k in ("stock", "equit", "share")):
+        return "stock", "annotation"
+    if "ipo" in c:
+        return "preipo", "annotation"
+    if "indic" in c or "index" in c:
+        return "index", "annotation"
+    if any(k in c for k in ("commod", "metal", "energy", "oil")):
+        return "commodity", "annotation"
+    if any(k in c for k in ("forex", "currenc")) or "fx" in c.replace(",", " ").split():
+        return "fx", "annotation"
+    if "crypto" in c:
+        return "crypto", "annotation"
+    t = ticker.upper()
+    if t in COMMODITY:
+        return "commodity", "ticker"
+    if t in FX:
+        return "fx", "ticker"
+    if t in INDEX:
+        return "index", "ticker"
+    if t in main_perps or ("k" + t) in main_perps:
+        return "crypto", "ticker"
+    return "stock", "ticker"
+
+
+def hip3_markets(main_perps):
+    dexes = [d for d in (http(HL, {"type": "perpDexs"}) or []) if isinstance(d, dict) and d.get("name")]
+    cats = hip3_categories()
+    rows, by_dex = [], {}
+    for d in dexes:
+        name = d["name"]
+        mult = {}
+        for pair in d.get("assetToFundingMultiplier") or []:
+            try:
+                mult[str(pair[0])] = float(pair[1])
+            except (TypeError, ValueError, IndexError):
+                pass
+        res = safe(f"hip3:metaAndAssetCtxs:{name}",
+                   lambda name=name: http(HL, {"type": "metaAndAssetCtxs", "dex": name}))
+        if not res or len(res) != 2:
+            continue
+        meta, ctxs = res
+        at_cap = set(safe(f"hip3:perpsAtOpenInterestCap:{name}",
+                          lambda name=name: http(HL, {"type": "perpsAtOpenInterestCap", "dex": name}),
+                          []) or [])
+        coll = meta.get("collateralToken")
+        n = 0
+        for asset, ctx in zip(meta.get("universe", []), ctxs):
+            if asset.get("isDelisted"):
+                continue
+            raw = str(asset.get("name", ""))
+            coin = raw if ":" in raw else f"{name}:{raw}"
+            ticker = coin.split(":", 1)[1]
+            mark, oracle = f(ctx.get("markPx")), f(ctx.get("oraclePx"))
+            fund, oi = f(ctx.get("funding")), f(ctx.get("openInterest"))
+            if mark is None or fund is None:
+                continue
+            labels = cats.get(coin) or cats.get(raw) or []
+            kind, kind_src = hip3_classify(ticker, labels, main_perps)
+            m = mult.get(coin, mult.get(ticker))
+            rows.append({
+                "coin": coin, "dex": name, "ticker": ticker, "kind": kind, "kind_source": kind_src,
+                "category": ", ".join(labels) or None,
+                "apr_now": fund * YEAR_H, "oi_usd": (oi or 0) * mark,
+                "vol_usd_24h": f(ctx.get("dayNtlVlm")) or 0, "mark": mark, "oracle": oracle,
+                "perp_vs_oracle": (mark / oracle - 1) if oracle else None,
+                "max_leverage": asset.get("maxLeverage"),
+                "at_oi_cap": coin in at_cap or raw in at_cap or ticker in at_cap,
+                "funding_multiplier": None if m in (None, 1.0) else m,
+            })
+            n += 1
+        by_dex[name] = {"full_name": d.get("fullName"), "markets": n,
+                        "collateral": TOKEN_NAMES.get(coll, coll)}
+    return rows, by_dex
+
+
+def hip3_funding_7d(coin, t_ms):
+    data = http(HL, {"type": "fundingHistory", "coin": coin, "startTime": t_ms - 7 * DAY_MS})
+    pts = [(int(d["time"]), f(d.get("fundingRate"))) for d in data if d.get("time") is not None]
+    pts = sorted((t, r) for t, r in pts if r is not None)
+    if not pts:
+        return None
+    gaps = sorted(b[0] - a[0] for a, b in zip(pts, pts[1:]))
+    interval_h = (gaps[len(gaps) // 2] / HOUR_MS) if gaps else 1.0
+    interval_h = round(interval_h * 4) / 4 or 1.0
+    rates = [r for _, r in pts]
+    return {"apr_7d": sum(rates) / len(rates) * (YEAR_H / interval_h), "hours_7d": len(rates),
+            "hours_negative_7d": sum(1 for r in rates if r < 0), "interval_h": interval_h}
+
+
+def hip3_equity(main_perps, t_ms):
+    t0 = time.time()
+    rows, by_dex = hip3_markets(main_perps)
+    eq = [r for r in rows if r["kind"] in EQUITY_KINDS]
+    pick = sorted((r for r in eq if r["oi_usd"] >= TH["equity_hist_min_oi_usd"]),
+                  key=lambda r: -r["oi_usd"])[:HIP3_HIST_MAX]
+    done, skipped = 0, 0
+    for i, r in enumerate(pick):
+        if time.time() - t0 > HIP3_TIME_BUDGET_S:
+            skipped = len(pick) - i
+            break
+        if i:
+            time.sleep(HIP3_HIST_GAP_S)
+        h = safe(f"hip3:fundingHistory:{r['coin']}", lambda r=r: hip3_funding_7d(r["coin"], t_ms))
+        if h:
+            r.update(h)
+            done += 1
+            if abs(h["interval_h"] - 1.0) > 0.25:   # live rate is hourly; rescale if not
+                r["apr_now"] = r["apr_now"] / h["interval_h"]
+
+    for r in eq:
+        r["meets_carry"] = (r["kind"] in ("stock", "index") and r.get("apr_7d") is not None
+                            and r["apr_7d"] >= TH["equity_carry_apr_7d"]
+                            and r["oi_usd"] >= TH["equity_min_oi_usd"])
+    eq.sort(key=lambda r: (r.get("apr_7d") is None, -(r.get("apr_7d") or 0), -r["apr_now"]))
+
+    def out(r):
+        o = {"coin": r["coin"], "dex": r["dex"], "ticker": r["ticker"], "kind": r["kind"],
+             "kind_source": r["kind_source"], "category": r["category"],
+             "apr_now": rnd(r["apr_now"]), "apr_7d": rnd(r.get("apr_7d")),
+             "hours_7d": r.get("hours_7d"), "hours_negative_7d": r.get("hours_negative_7d"),
+             "oi_usd": round(r["oi_usd"]), "vol_usd_24h": round(r["vol_usd_24h"]),
+             "mark": r["mark"], "oracle": r["oracle"], "perp_vs_oracle": rnd(r["perp_vs_oracle"], 5),
+             "max_leverage": r["max_leverage"], "at_oi_cap": r["at_oi_cap"],
+             "meets_carry": r["meets_carry"]}
+        if r.get("interval_h") not in (None, 1.0):
+            o["interval_h"] = r["interval_h"]
+        if r["funding_multiplier"] is not None:
+            o["funding_multiplier"] = r["funding_multiplier"]
+        return o
+
+    excluded = {}
+    for r in sorted(rows, key=lambda r: -r["oi_usd"]):
+        if r["kind"] not in EQUITY_KINDS:
+            excluded.setdefault(r["kind"], []).append(r["coin"])
+    markets = [out(r) for r in eq]
+    return {
+        "dexes": by_dex,
+        "markets": markets,
+        "flagged": [m["coin"] for m in markets if m["meets_carry"]],
+        "excluded_non_equity": excluded,
+        "history": {"selected": len(pick), "fetched": done, "skipped_time_budget": skipped,
+                    "min_oi_usd": TH["equity_hist_min_oi_usd"], "max_markets": HIP3_HIST_MAX},
+        "note": ("Hyperliquid HIP-3 perps (dexs deployed by third parties). apr_now = live hourly "
+                 "funding x 24 x 365; apr_7d = average of the last 7 days of funding, annualized "
+                 "(only for markets with oi_usd >= history.min_oi_usd, largest first). Positive: "
+                 "longs pay shorts. kind comes from the dex's category annotation when present, "
+                 "otherwise from the ticker (kind_source). meets_carry = stock/index, apr_7d >= "
+                 "equity_carry_apr_7d and oi_usd >= equity_min_oi_usd. at_oi_cap: the market is at "
+                 "its open-interest cap, so new positions may be refused. Check each dex's "
+                 "collateral (dexes.*.collateral) before using it."),
+    }
 
 
 # ---------- FX ----------
@@ -489,6 +695,10 @@ def main():
     wr_rows = [{"token": w["token"], "vs": w["vs"], "dev": rnd(w["dev"], 5)} for w in wr]
     wr_flag = [w for w in wr_rows if abs(w["dev"]) >= TH["wrapped_dev"]]
 
+    equity = safe("hip3:equity", lambda: hip3_equity(set(perps), t))
+    if equity is None:
+        equity = {"markets": [], "flagged": [], "error": "HIP-3 collection failed (see errors)"}
+
     flags = []
     ok7 = [c["coin"] for c in carry if c["meets_7d"]]
     if ok7:
@@ -507,6 +717,8 @@ def main():
         flags.append("Deribit basis: " + ", ".join(r["instrument"] for r in drb_flag[:5]))
     if wr_flag:
         flags.append("wrapped deviation: " + ", ".join(w["token"] for w in wr_flag))
+    if equity["flagged"]:
+        flags.append("equity perp carry: " + ", ".join(equity["flagged"][:8]))
 
     snapshot = {
         "generated_utc": iso(t),
@@ -523,9 +735,14 @@ def main():
         "stablecoins": {"flagged": stable_flag, "largest": stable_major},
         "deribit_futures": {"flagged": drb_flag, "all": drb_rows},
         "wrapped": {"flagged": wr_flag, "all": wr_rows},
+        "equity_perps": equity,
         "coverage": {"hl_perps": len(perps), "hl_perps_oi_over_min": len(big),
                      "predicted_funding_coins": len(pred), "hl_spot_tokens": len(spot),
-                     "jp_exchanges": sorted(jp), "stablecoins_over_min": len(stables)},
+                     "jp_exchanges": sorted(jp), "stablecoins_over_min": len(stables),
+                     "hip3_dexes": len(equity.get("dexes") or {}),
+                     "equity_perps": len(equity["markets"]),
+                     "equity_perps_with_7d": sum(1 for m in equity["markets"]
+                                                 if m.get("apr_7d") is not None)},
         "errors": ERRORS,
         "note": ("APR = funding rate annualized, as a fraction (0.20 = 20%/yr). hl_apr_now is the "
                  "live hourly rate x 24 x 365; *_apr_pred is the venue's predicted next funding, "
@@ -587,6 +804,13 @@ def main():
                         round(perps[c]["oi_usd"])])
     append_trim(FR_SNAP_CSV, ["time_ms", "time_utc", "coin", "hl_apr", "binance_apr", "bybit_apr",
                               "hl_oi_usd"], fr_rows, 14 * DAY_MS, t)
+
+    # HIP-3 stock / index perps that are big enough to matter
+    eq_rows = [[t, iso(t), m["coin"], m["kind"], pct(m["apr_now"]), pct(m.get("apr_7d")), m["oi_usd"]]
+               for m in equity["markets"] if m["oi_usd"] >= TH["equity_hist_min_oi_usd"]]
+    if eq_rows or os.path.exists(EQ_SNAP_CSV):
+        append_trim(EQ_SNAP_CSV, ["time_ms", "time_utc", "coin", "kind", "apr_now", "apr_7d",
+                                  "oi_usd"], eq_rows, 14 * DAY_MS, t)
 
     print("market snapshot:", json.dumps({"flags": flags, "coverage": snapshot["coverage"],
                                           "errors": ERRORS}, ensure_ascii=False))
