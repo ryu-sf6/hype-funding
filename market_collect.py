@@ -217,6 +217,7 @@ INDEX = {"XYZ100", "SP500", "SPX", "US500", "US30", "US100", "NAS100", "NDX", "N
          "ES", "DJI", "DOW", "RUT", "RUSSELL", "R2K", "VIX", "NIKKEI", "NI225", "JP225", "N225",
          "KOSPI", "KS200", "HSI", "HK50", "DAX", "DE40", "FTSE", "UK100", "CAC", "STOXX",
          "EU50", "SX5E", "MAG7"}
+OTHER = {"BVIV", "EVIV", "BTCD", "TOTAL", "TOTAL2", "TOTAL3", "OTHERS"}   # crypto vol / dominance
 
 
 def hip3_categories():
@@ -238,8 +239,10 @@ def hip3_categories():
     return out
 
 
-def hip3_classify(ticker, cats, main_perps):
+def hip3_classify(ticker, cats, mark, main_marks):
     c = " ".join(cats).lower()
+    if "rate" in c or "bond" in c or "treasur" in c:
+        return "rates", "annotation"
     if any(k in c for k in ("stock", "equit", "share")):
         return "stock", "annotation"
     if "ipo" in c:
@@ -259,12 +262,17 @@ def hip3_classify(ticker, cats, main_perps):
         return "fx", "ticker"
     if t in INDEX:
         return "index", "ticker"
-    if t in main_perps or ("k" + t) in main_perps:
-        return "crypto", "ticker"
+    if t in OTHER:
+        return "other", "ticker"
+    # same ticker as a crypto perp on the main dex, and a price to match (STX the stock is not Stacks)
+    for name, scale in ((t, 1.0), ("k" + t, 1000.0)):
+        ref = main_marks.get(name)
+        if ref and mark and 0.8 < mark / (ref / scale) < 1.25:
+            return "crypto", "ticker"
     return "stock", "ticker"
 
 
-def hip3_markets(main_perps):
+def hip3_markets(main_marks):
     dexes = [d for d in (http(HL, {"type": "perpDexs"}) or []) if isinstance(d, dict) and d.get("name")]
     cats = hip3_categories()
     rows, by_dex = [], {}
@@ -285,9 +293,11 @@ def hip3_markets(main_perps):
                           lambda name=name: http(HL, {"type": "perpsAtOpenInterestCap", "dex": name}),
                           []) or [])
         coll = meta.get("collateralToken")
-        n = 0
-        for asset, ctx in zip(meta.get("universe", []), ctxs):
+        universe = meta.get("universe", [])
+        n, delisted = 0, 0
+        for asset, ctx in zip(universe, ctxs):
             if asset.get("isDelisted"):
+                delisted += 1
                 continue
             raw = str(asset.get("name", ""))
             coin = raw if ":" in raw else f"{name}:{raw}"
@@ -297,7 +307,7 @@ def hip3_markets(main_perps):
             if mark is None or fund is None:
                 continue
             labels = cats.get(coin) or cats.get(raw) or []
-            kind, kind_src = hip3_classify(ticker, labels, main_perps)
+            kind, kind_src = hip3_classify(ticker, labels, mark, main_marks)
             m = mult.get(coin, mult.get(ticker))
             rows.append({
                 "coin": coin, "dex": name, "ticker": ticker, "kind": kind, "kind_source": kind_src,
@@ -311,6 +321,7 @@ def hip3_markets(main_perps):
             })
             n += 1
         by_dex[name] = {"full_name": d.get("fullName"), "markets": n,
+                        "listed": len(universe), "delisted": delisted,
                         "collateral": TOKEN_NAMES.get(coll, coll)}
     return rows, by_dex
 
@@ -329,9 +340,9 @@ def hip3_funding_7d(coin, t_ms):
             "hours_negative_7d": sum(1 for r in rates if r < 0), "interval_h": interval_h}
 
 
-def hip3_equity(main_perps, t_ms):
+def hip3_equity(main_marks, t_ms):
     t0 = time.time()
-    rows, by_dex = hip3_markets(main_perps)
+    rows, by_dex = hip3_markets(main_marks)
     eq = [r for r in rows if r["kind"] in EQUITY_KINDS]
     pick = sorted((r for r in eq if r["oi_usd"] >= TH["equity_hist_min_oi_usd"]),
                   key=lambda r: -r["oi_usd"])[:HIP3_HIST_MAX]
@@ -695,7 +706,7 @@ def main():
     wr_rows = [{"token": w["token"], "vs": w["vs"], "dev": rnd(w["dev"], 5)} for w in wr]
     wr_flag = [w for w in wr_rows if abs(w["dev"]) >= TH["wrapped_dev"]]
 
-    equity = safe("hip3:equity", lambda: hip3_equity(set(perps), t))
+    equity = safe("hip3:equity", lambda: hip3_equity({c: p["mark"] for c, p in perps.items()}, t))
     if equity is None:
         equity = {"markets": [], "flagged": [], "error": "HIP-3 collection failed (see errors)"}
 
