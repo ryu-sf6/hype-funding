@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-22T21:41:42Z",
+  "generated_utc": "2026-12-22T22:11:54Z",
   "af_address": "0xfefefefefefefefefefefefefefefefefefefefe",
   "latest_complete_day": {
     "date_jst": "2026-12-22",
@@ -84,9 +84,9 @@
     }
   ],
   "af_balance_now": {
-    "time_utc": "2026-12-22T21:41:42Z",
+    "time_utc": "2026-12-22T22:11:54Z",
     "hype": 50474663.30473923,
-    "usdc": 650931.8086113
+    "usdc": 787425.64449758
   },
   "warnings": [],
   "notes": {
@@ -97,11 +97,11 @@
     "bal_basis": "no_snapshot = AF USDC balance change assumed 0 (days before balance snapshots started)"
   },
   "collector": {
-    "fetched_fills": 12,
+    "fetched_fills": 0,
     "unexpected_fills": [],
     "n_unexpected": 0,
     "new_inflow_rows": 0,
-    "af_usdc": 650931.8086113,
+    "af_usdc": 787425.64449758,
     "af_hype": 50474663.30473923,
     "hypurrscan_error": null
   }
