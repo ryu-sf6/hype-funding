@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24T21:56:19Z",
+  "generated_utc": "2026-12-24T22:12:14Z",
   "af_address": "0xfefefefefefefefefefefefefefefefefefefefe",
   "latest_complete_day": {
     "date_jst": "2026-12-24",
@@ -84,9 +84,9 @@
     }
   ],
   "af_balance_now": {
-    "time_utc": "2026-12-24T21:56:19Z",
+    "time_utc": "2026-12-24T22:12:14Z",
     "hype": 50535001.89473923,
-    "usdc": 61100.94414819
+    "usdc": 78414.65149944
   },
   "warnings": [],
   "notes": {
@@ -101,7 +101,7 @@
     "unexpected_fills": [],
     "n_unexpected": 0,
     "new_inflow_rows": 0,
-    "af_usdc": 61100.94414819,
+    "af_usdc": 78414.65149944,
     "af_hype": 50535001.89473923,
     "hypurrscan_error": null
   }
