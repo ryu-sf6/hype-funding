@@ -1,0 +1,46 @@
+name: Funding history (equity perps)
+
+# Hourly funding history of HIP-3 stock / index perps, for the weekly research task (H002).
+# Public market data only. No account, address, or key is used.
+
+on:
+  schedule:
+    - cron: "40 19 * * 5"   # Friday 19:40 UTC = Saturday 04:40 JST, before the Saturday research run
+  workflow_dispatch:         # allows a manual run from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: funding-history
+  cancel-in-progress: false
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch funding history
+        run: python funding_history.py
+
+      - name: Commit data
+        run: |
+          git config user.name "funding-bot"
+          git config user.email "funding-bot@users.noreply.github.com"
+          git add data/funding_history data/funding_history_status.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "data: funding history $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
