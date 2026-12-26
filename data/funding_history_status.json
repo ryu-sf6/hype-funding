@@ -1,0 +1,419 @@
+{
+ "generated_utc": "2026-12-26T01:43:46Z",
+ "min_oi_usd": 5000000,
+ "kinds": [
+  "stock",
+  "index"
+ ],
+ "note": "Hourly funding_rate as a fraction (0.0000125 = 0.00125%/h). Coins = stock/index perps whose open interest reached min_oi_usd at least once in equity_perp_snapshots.csv, plus xyz:TLT. Open interest history is not stored.",
+ "coins": {
+  "io:ANTH": {
+   "file": "data/funding_history/io_ANTH.csv",
+   "added": 3087,
+   "rows": 3087,
+   "first_utc": "2026-08-19T11:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "io:EWY": {
+   "file": "data/funding_history/io_EWY.csv",
+   "added": 2363,
+   "rows": 2363,
+   "first_utc": "2026-09-18T15:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "io:NVDA": {
+   "file": "data/funding_history/io_NVDA.csv",
+   "added": 1427,
+   "rows": 1427,
+   "first_utc": "2026-10-27T15:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "io:SNDK": {
+   "file": "data/funding_history/io_SNDK.csv",
+   "added": 3083,
+   "rows": 3083,
+   "first_utc": "2026-08-19T15:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:AAPL": {
+   "file": "data/funding_history/xyz_AAPL.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:AMD": {
+   "file": "data/funding_history/xyz_AMD.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:AMZN": {
+   "file": "data/funding_history/xyz_AMZN.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:ANT": {
+   "file": "data/funding_history/xyz_ANT.csv",
+   "added": 1451,
+   "rows": 1451,
+   "first_utc": "2026-10-26T15:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:AVGO": {
+   "file": "data/funding_history/xyz_AVGO.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:BABA": {
+   "file": "data/funding_history/xyz_BABA.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:BB": {
+   "file": "data/funding_history/xyz_BB.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:CBRS": {
+   "file": "data/funding_history/xyz_CBRS.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:COIN": {
+   "file": "data/funding_history/xyz_COIN.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:COST": {
+   "file": "data/funding_history/xyz_COST.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:CRCL": {
+   "file": "data/funding_history/xyz_CRCL.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:CRWV": {
+   "file": "data/funding_history/xyz_CRWV.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:CXMT": {
+   "file": "data/funding_history/xyz_CXMT.csv",
+   "added": 3936,
+   "rows": 3936,
+   "first_utc": "2026-07-15T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:DRAM": {
+   "file": "data/funding_history/xyz_DRAM.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:EWT": {
+   "file": "data/funding_history/xyz_EWT.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:EWY": {
+   "file": "data/funding_history/xyz_EWY.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:EWZ": {
+   "file": "data/funding_history/xyz_EWZ.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:GOOGL": {
+   "file": "data/funding_history/xyz_GOOGL.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:HOOD": {
+   "file": "data/funding_history/xyz_HOOD.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:INTC": {
+   "file": "data/funding_history/xyz_INTC.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:IREN": {
+   "file": "data/funding_history/xyz_IREN.csv",
+   "added": 3107,
+   "rows": 3107,
+   "first_utc": "2026-08-18T15:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:KIOXIA": {
+   "file": "data/funding_history/xyz_KIOXIA.csv",
+   "added": 4417,
+   "rows": 4417,
+   "first_utc": "2026-06-25T01:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:KORU": {
+   "file": "data/funding_history/xyz_KORU.csv",
+   "added": 3417,
+   "rows": 3417,
+   "first_utc": "2026-08-05T17:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:LITE": {
+   "file": "data/funding_history/xyz_LITE.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:LLY": {
+   "file": "data/funding_history/xyz_LLY.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:META": {
+   "file": "data/funding_history/xyz_META.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:MINIMAX": {
+   "file": "data/funding_history/xyz_MINIMAX.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:MRNA": {
+   "file": "data/funding_history/xyz_MRNA.csv",
+   "added": 3084,
+   "rows": 3084,
+   "first_utc": "2026-08-19T14:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:MRVL": {
+   "file": "data/funding_history/xyz_MRVL.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:MSFT": {
+   "file": "data/funding_history/xyz_MSFT.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:MSTR": {
+   "file": "data/funding_history/xyz_MSTR.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:MU": {
+   "file": "data/funding_history/xyz_MU.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:NBIS": {
+   "file": "data/funding_history/xyz_NBIS.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:NET": {
+   "file": "data/funding_history/xyz_NET.csv",
+   "added": 3102,
+   "rows": 3102,
+   "first_utc": "2026-08-18T20:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:NVDA": {
+   "file": "data/funding_history/xyz_NVDA.csv",
+   "added": 4560,
+   "rows": 4560,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T01:00:00Z"
+  },
+  "xyz:ORCL": {
+   "file": "data/funding_history/xyz_ORCL.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:PLTR": {
+   "file": "data/funding_history/xyz_PLTR.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:PURRDAT": {
+   "file": "data/funding_history/xyz_PURRDAT.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:SKHX": {
+   "file": "data/funding_history/xyz_SKHX.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:SKHY": {
+   "file": "data/funding_history/xyz_SKHY.csv",
+   "added": 4069,
+   "rows": 4069,
+   "first_utc": "2026-07-09T14:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:SMH": {
+   "file": "data/funding_history/xyz_SMH.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:SMSN": {
+   "file": "data/funding_history/xyz_SMSN.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:SNDK": {
+   "file": "data/funding_history/xyz_SNDK.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:SOXL": {
+   "file": "data/funding_history/xyz_SOXL.csv",
+   "added": 3393,
+   "rows": 3393,
+   "first_utc": "2026-08-06T18:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:SOXS": {
+   "file": "data/funding_history/xyz_SOXS.csv",
+   "added": 755,
+   "rows": 755,
+   "first_utc": "2026-11-24T16:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:SP500": {
+   "file": "data/funding_history/xyz_SP500.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:SPCX": {
+   "file": "data/funding_history/xyz_SPCX.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:STRC": {
+   "file": "data/funding_history/xyz_STRC.csv",
+   "added": 4469,
+   "rows": 4469,
+   "first_utc": "2026-06-22T22:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:TLT": {
+   "file": "data/funding_history/xyz_TLT.csv",
+   "added": 2383,
+   "rows": 2383,
+   "first_utc": "2026-09-17T20:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:TSLA": {
+   "file": "data/funding_history/xyz_TSLA.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:TSM": {
+   "file": "data/funding_history/xyz_TSM.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:UNITREE": {
+   "file": "data/funding_history/xyz_UNITREE.csv",
+   "added": 3420,
+   "rows": 3420,
+   "first_utc": "2026-08-05T15:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:XYZ100": {
+   "file": "data/funding_history/xyz_XYZ100.csv",
+   "added": 4561,
+   "rows": 4561,
+   "first_utc": "2026-06-19T02:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  },
+  "xyz:ZHIPU": {
+   "file": "data/funding_history/xyz_ZHIPU.csv",
+   "added": 4488,
+   "rows": 4488,
+   "first_utc": "2026-06-22T03:00:00Z",
+   "last_utc": "2026-12-26T02:00:00Z"
+  }
+ },
+ "api_calls": 518,
+ "errors": []
+}
