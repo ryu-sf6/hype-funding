@@ -1,15 +1,15 @@
 {
   "coin": "HYPE",
-  "generated_utc": "2026-12-26T21:41:44Z",
+  "generated_utc": "2026-12-26T22:11:52Z",
   "current": {
     "funding_hourly": 1.25e-05,
     "funding_annualized": 0.10950000000000001,
-    "mark_px": 69.475,
-    "oracle_px": 69.471,
-    "open_interest": 18970709.259999998
+    "mark_px": 69.433,
+    "oracle_px": 69.4295,
+    "open_interest": 18961512.340000004
   },
   "last_settled": {
-    "time_utc": "2026-12-26T21:00:00Z",
+    "time_utc": "2026-12-26T22:00:00Z",
     "funding_rate": 1.25e-05
   },
   "windows": {
